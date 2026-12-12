@@ -1,0 +1,3771 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Little World — Happy Monthsary, Mahal</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Minimalist UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ==========================================================================
+       1. QUIET LUXURY SWEETDREAM — DESIGN TOKENS
+       ========================================================================== */
+      :root {
+        --bg-pure: #ffffff;
+        --bg-pearl: #fdfbfa;
+        --bg-glass: rgba(255, 255, 255, 0.78);
+        --bg-glass-strong: rgba(255, 255, 255, 0.94);
+
+        /* Rose-Gold & Dusty Rose Accents */
+        --rose-gold: #c89b9b;
+        --rose-gold-light: #d4a3a3;
+        --dusty-rose: #e28a9e;
+        --rose-deep: #9c5b69;
+        --rose-blush: #f9ecef;
+        --champagne: #f5ede6;
+
+        /* Editorial Ink */
+        --ink-primary: #261f21;
+        --ink-secondary: #63575a;
+        --ink-muted: #9e9195;
+
+        /* Fine Hairlines & Soft Diffused Shadows */
+        --hairline: rgba(200, 155, 155, 0.22);
+        --hairline-subtle: rgba(38, 31, 33, 0.06);
+        --hairline-strong: rgba(200, 155, 155, 0.38);
+
+        --shadow-luxury:
+          0 28px 70px -22px rgba(156, 91, 105, 0.14),
+          0 8px 24px -8px rgba(38, 31, 33, 0.04);
+        --shadow-card:
+          0 24px 54px -18px rgba(156, 91, 105, 0.18),
+          0 6px 18px -6px rgba(38, 31, 33, 0.06);
+        --shadow-soft: 0 14px 36px -14px rgba(156, 91, 105, 0.11);
+
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background-color: var(--bg-pure);
+        color: var(--ink-primary);
+        line-height: 1.75;
+        font-weight: 400;
+        overflow-x: hidden;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.locked,
+      body.letter-open {
+        overflow: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.12;
+      }
+
+      .micro-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rose-gold);
+      }
+
+      /* ==========================================================================
+       3. ATMOSPHERE: PASTEL AURORA ORBS, SILK GRAIN & FLOATING MICRO-HEARTS
+       ========================================================================== */
+      .aurora-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          var(--bg-pure) 0%,
+          var(--bg-pearl) 65%,
+          #faf6f4 100%
+        );
+      }
+
+      .aurora-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.65;
+        will-change: transform;
+      }
+
+      .orb-blush {
+        width: 52vw;
+        height: 52vw;
+        max-width: 660px;
+        max-height: 660px;
+        background: radial-gradient(circle, #fde8ee 0%, transparent 70%);
+        top: -15%;
+        left: -10%;
+        animation: drift1 24s ease-in-out infinite alternate;
+      }
+
+      .orb-lavender {
+        width: 46vw;
+        height: 46vw;
+        max-width: 580px;
+        max-height: 580px;
+        background: radial-gradient(circle, #f3ecfc 0%, transparent 70%);
+        top: 18%;
+        right: -12%;
+        animation: drift2 28s ease-in-out infinite alternate;
+      }
+
+      .orb-peach {
+        width: 44vw;
+        height: 44vw;
+        max-width: 540px;
+        max-height: 540px;
+        background: radial-gradient(circle, #fdf0e6 0%, transparent 70%);
+        bottom: -14%;
+        left: 16%;
+        animation: drift3 26s ease-in-out infinite alternate;
+      }
+
+      .orb-champagne {
+        width: 38vw;
+        height: 38vw;
+        max-width: 480px;
+        max-height: 480px;
+        background: radial-gradient(circle, #f9f2e8 0%, transparent 70%);
+        bottom: 22%;
+        right: 12%;
+        animation: drift1 30s ease-in-out infinite alternate-reverse;
+      }
+
+      @keyframes drift1 {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(40px, 30px) scale(1.07);
+        }
+      }
+      @keyframes drift2 {
+        0% {
+          transform: translate(0, 0) scale(1.04);
+        }
+        100% {
+          transform: translate(-45px, 36px) scale(0.95);
+        }
+      }
+      @keyframes drift3 {
+        0% {
+          transform: translate(0, 0) scale(0.98);
+        }
+        100% {
+          transform: translate(30px, -34px) scale(1.06);
+        }
+      }
+
+      .silk-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.022;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      #heartCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 60;
+      }
+
+      /* ==========================================================================
+       4. ANNIVERSARY DATE PASSCODE LOCK SCREEN
+       ========================================================================== */
+      .lock-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background:
+          radial-gradient(
+            ellipse at 14% 16%,
+            rgba(241, 161, 187, 0.7),
+            transparent 39%
+          ),
+          radial-gradient(
+            ellipse at 86% 84%,
+            rgba(214, 170, 221, 0.55),
+            transparent 43%
+          ),
+          linear-gradient(135deg, #fff1f4 0%, #f8e6ee 52%, #fff8f8 100%);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        transition:
+          opacity 1s var(--ease-silk),
+          filter 1s var(--ease-silk),
+          transform 1s var(--ease-silk);
+      }
+
+      .lock-screen.unlocked {
+        opacity: 0;
+        filter: blur(28px);
+        transform: scale(1.05);
+        pointer-events: none;
+      }
+
+      .lock-card-outer {
+        width: 100%;
+        max-width: 760px;
+        padding: 1px;
+        border-radius: calc(var(--radius-xl) + 6px);
+        border: 1px solid rgba(198, 112, 145, 0.36);
+        background: linear-gradient(
+          140deg,
+          rgba(255, 255, 255, 0.88),
+          rgba(232, 175, 198, 0.55) 48%,
+          rgba(255, 255, 255, 0.72)
+        );
+        box-shadow:
+          0 34px 90px -30px rgba(115, 59, 83, 0.28),
+          0 0 64px -36px rgba(219, 125, 179, 0.5);
+        transition:
+          border-color 0.3s ease,
+          background 0.3s ease;
+        animation: lockCardArrive 0.8s var(--ease-silk) both;
+      }
+
+      @keyframes lockCardArrive {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .lock-card-outer.error-tint {
+        border-color: rgba(201, 80, 119, 0.78);
+        background: linear-gradient(
+          145deg,
+          rgba(246, 165, 190, 0.72),
+          rgba(226, 151, 185, 0.48)
+        );
+      }
+
+      .lock-card-outer.shake {
+        animation: softShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes softShake {
+        10%,
+        90% {
+          transform: translateX(-3px);
+        }
+        20%,
+        80% {
+          transform: translateX(4px);
+        }
+        30%,
+        50%,
+        70% {
+          transform: translateX(-6px);
+        }
+        40%,
+        60% {
+          transform: translateX(6px);
+        }
+      }
+
+      .lock-card {
+        position: relative;
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(300px, 1fr);
+        align-items: center;
+        overflow: hidden;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.97),
+          rgba(255, 242, 246, 0.96)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 27px;
+        padding: 30px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.96),
+          0 20px 50px -38px rgba(120, 63, 89, 0.42);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+
+      .lock-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 30px;
+        right: 30px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #d77d9e,
+          #f0b3c5,
+          transparent
+        );
+        opacity: 0.9;
+      }
+
+      .lock-intro {
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 34px 18px 16px;
+        text-align: left;
+      }
+
+      .lock-entry {
+        padding: 10px 6px 10px 30px;
+        border-left: 1px solid rgba(198, 95, 135, 0.2);
+        text-align: center;
+      }
+
+      .lock-entry-label {
+        display: block;
+        margin-bottom: 20px;
+        color: #b65f7e;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .lock-emblem {
+        width: 54px;
+        height: 54px;
+        margin: 0 0 24px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #edacc1, #c66f91);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff9fb;
+        box-shadow:
+          0 14px 32px -12px rgba(180, 95, 125, 0.48),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .lock-emblem svg {
+        animation: doubleBeat 2.2s ease-in-out infinite;
+      }
+
+      @keyframes doubleBeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        12% {
+          transform: scale(1.16);
+        }
+        22% {
+          transform: scale(0.98);
+        }
+        32% {
+          transform: scale(1.1);
+        }
+        46% {
+          transform: scale(1);
+        }
+      }
+
+      .lock-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(2rem, 4.5vw, 2.7rem);
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: -0.07em;
+        color: #462e3f;
+        margin-bottom: 10px;
+      }
+
+      .lock-kicker {
+        display: block;
+        margin-bottom: 10px;
+        color: #b65f7e;
+        font-size: 0.59rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .lock-subtitle {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: #846c7a;
+        margin-bottom: 0;
+      }
+
+      .heart-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        margin-bottom: 15px;
+      }
+
+      .heart-slot {
+        width: 29px;
+        height: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(171, 106, 135, 0.22);
+        border-radius: 999px;
+        background: rgba(213, 147, 173, 0.1);
+        transition:
+          transform 0.3s var(--ease-silk),
+          background 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .date-slot-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #c9a8b7;
+        opacity: 0.68;
+        transition:
+          transform 0.3s var(--ease-silk),
+          background 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .heart-slot.filled {
+        border-color: rgba(198, 95, 135, 0.48);
+        background: rgba(231, 155, 181, 0.2);
+        box-shadow: 0 0 14px rgba(219, 125, 157, 0.32);
+      }
+
+      .heart-slot.filled .date-slot-dot {
+        background: #d66e93;
+        opacity: 1;
+        transform: scale(1.25);
+        box-shadow: 0 0 10px rgba(214, 110, 147, 0.7);
+      }
+
+      .heart-slot.error {
+        border-color: #c95077;
+        background: rgba(201, 80, 119, 0.16);
+      }
+
+      .heart-slot.success {
+        transform: scale(1.16);
+        background: rgba(236, 179, 137, 0.34);
+        box-shadow: 0 0 14px rgba(214, 142, 100, 0.42);
+      }
+
+      .heart-slot.success .date-slot-dot {
+        background: #c9875f;
+        box-shadow: 0 0 10px rgba(201, 135, 95, 0.68);
+      }
+
+      .heart-slot.error .date-slot-dot {
+        background: #c95077;
+        box-shadow: 0 0 10px rgba(201, 80, 119, 0.62);
+      }
+
+      .lock-feedback {
+        min-height: 22px;
+        font-size: 0.8rem;
+        color: #725d69;
+        margin-bottom: 14px;
+      }
+
+      .lock-feedback.error {
+        color: #ae4669;
+      }
+      .lock-feedback.success {
+        color: #a16654;
+        font-weight: 600;
+      }
+
+      .hint-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(174, 101, 133, 0.22);
+        background: rgba(255, 255, 255, 0.78);
+        color: #8c4f6b;
+        font-family: inherit;
+        font-size: 0.72rem;
+        padding: 7px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        margin-bottom: 22px;
+        transition: all 0.25s ease;
+        box-shadow: 0 5px 14px -10px rgba(115, 59, 83, 0.3);
+      }
+
+      .hint-toggle-btn:hover {
+        border-color: rgba(198, 95, 135, 0.55);
+        color: #7d3f5b;
+        background: rgba(255, 255, 255, 0.98);
+      }
+
+      .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 68px);
+        justify-content: center;
+        gap: 11px;
+      }
+
+      .key-btn {
+        width: 68px;
+        height: 56px;
+        border-radius: 18px;
+        border: 1px solid rgba(177, 112, 140, 0.2);
+        background: linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.98),
+          rgba(252, 235, 240, 0.94)
+        );
+        color: #4a3342;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 8px 18px -12px rgba(110, 55, 80, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        transition:
+          transform 0.2s var(--ease-silk),
+          border-color 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+        user-select: none;
+      }
+
+      .key-btn:hover {
+        border-color: rgba(198, 95, 135, 0.54);
+        background: linear-gradient(145deg, #fff9fb, #f7dce5);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -10px rgba(198, 95, 135, 0.34);
+      }
+
+      .key-btn:active {
+        transform: scale(0.92);
+        background: rgba(214, 110, 147, 0.3);
+      }
+
+      .key-btn.action-key {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #926d80;
+        background: rgba(223, 175, 194, 0.1);
+        border-color: rgba(177, 112, 140, 0.14);
+        box-shadow: none;
+      }
+
+      .key-btn.action-key:hover {
+        color: #75415a;
+        background: rgba(247, 220, 230, 0.8);
+      }
+
+      .key-btn:focus-visible,
+      .hint-toggle-btn:focus-visible {
+        outline: 2px solid #c75f82;
+        outline-offset: 3px;
+      }
+
+      /* ==========================================================================
+       5. MAIN APP & MINIMALIST STICKY NAVIGATION
+       ========================================================================== */
+      .main-app {
+        position: relative;
+        z-index: 2;
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 1s var(--ease-silk) 0.15s,
+          transform 1s var(--ease-silk) 0.15s;
+      }
+
+      .main-app.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .sticky-nav {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        width: min(760px, calc(100% - 32px));
+        z-index: 45;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        box-shadow: 0 12px 34px -18px rgba(156, 91, 105, 0.32);
+      }
+
+      .nav-inner {
+        width: 100%;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .monogram-crest {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--ink-primary);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .monogram-heart {
+        color: var(--dusty-rose);
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        transition: color 0.25s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--dusty-rose);
+      }
+
+      .nav-pill-btn {
+        border: 1px solid var(--hairline);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink-secondary);
+        padding: 7px 15px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.25s var(--ease-silk);
+      }
+
+      .nav-pill-btn:hover {
+        border-color: var(--rose-gold-light);
+        color: var(--ink-primary);
+        transform: translateY(-1px);
+      }
+
+      .nav-pill-btn.active {
+        background: var(--rose-blush);
+        border-color: var(--rose-gold-light);
+        color: var(--rose-deep);
+      }
+
+      .nav-pill-btn:focus-visible,
+      .nav-links a:focus-visible,
+      .monogram-crest:focus-visible {
+        outline: 2px solid var(--rose-gold-light);
+        outline-offset: 4px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 84px 0;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 560px;
+        margin: 0 auto 48px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(2.2rem, 4.6vw, 3.2rem);
+        font-weight: 400;
+        color: var(--ink-primary);
+        margin: 10px 0 10px;
+      }
+
+      .section-header h2 em {
+        font-style: italic;
+        color: var(--rose-gold);
+      }
+
+      .section-header p {
+        font-size: 0.92rem;
+        font-weight: 300;
+        color: var(--ink-secondary);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.85s var(--ease-silk),
+          transform 0.85s var(--ease-silk);
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ==========================================================================
+       6. EDITORIAL HERO, HEARTBEAT EKG & LIVE COUNTER (MONTHS -> SECONDS)
+       ========================================================================== */
+      .hero-section {
+        padding: 84px 0 60px;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: clamp(2.8rem, 7vw, 4.9rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--ink-primary);
+        margin: 14px 0 14px;
+      }
+
+      .hero-subtitle {
+        max-width: 500px;
+        margin: 0 auto 28px;
+        font-size: 0.95rem;
+        font-weight: 300;
+        color: var(--ink-secondary);
+      }
+
+      .ekg-wrap {
+        max-width: 420px;
+        margin: 0 auto 36px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ekg-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .ekg-path {
+        fill: none;
+        stroke: var(--dusty-rose);
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 560;
+        stroke-dashoffset: 560;
+        animation: drawEKG 4.2s var(--ease-silk) infinite;
+      }
+
+      @keyframes drawEKG {
+        0% {
+          stroke-dashoffset: 560;
+          opacity: 0.35;
+        }
+        45% {
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+        75% {
+          stroke-dashoffset: 0;
+          opacity: 0.9;
+        }
+        100% {
+          stroke-dashoffset: -560;
+          opacity: 0.25;
+        }
+      }
+
+      .counter-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 16px 30px;
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        box-shadow: var(--shadow-luxury);
+      }
+
+      .counter-unit {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 4px 10px;
+      }
+
+      .counter-num {
+        font-size: 1.38rem;
+        font-weight: 300;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-primary);
+      }
+
+      .counter-lbl {
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .counter-heart-sep {
+        color: var(--rose-gold-light);
+        font-size: 0.72rem;
+        user-select: none;
+      }
+
+      /* ==========================================================================
+       7. SWIPEABLE PHOTO CARD STACK SLIDER (PURE PICTURES — ZERO TEXT)
+       ========================================================================== */
+      .deck-wrapper {
+        position: relative;
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .deck-row {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .deck-arrow {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid var(--hairline-strong);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: var(--ink-primary);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-soft);
+        transition: all 0.28s var(--ease-silk);
+        flex-shrink: 0;
+        z-index: 10;
+      }
+
+      .deck-arrow:hover {
+        background: #ffffff;
+        border-color: var(--dusty-rose);
+        color: var(--rose-deep);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 14px 28px -10px rgba(226, 138, 158, 0.35);
+      }
+
+      .deck-arrow:active {
+        transform: scale(0.92);
+      }
+
+      /* Tactile Card Stack Stage */
+      .card-deck-stage {
+        position: relative;
+        width: 380px;
+        max-width: 82vw;
+        height: 510px;
+        touch-action: pan-y;
+        user-select: none;
+      }
+
+      .photo-card {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 26px;
+        border: 1px solid rgba(200, 155, 155, 0.24);
+        box-shadow: var(--shadow-card);
+        transform-origin: center 75%;
+        will-change: transform, opacity;
+        cursor: grab;
+        overflow: hidden;
+      }
+
+      .photo-card.is-dragging {
+        cursor: grabbing;
+      }
+
+      .photo-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 17px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fdf3f5, #f5edf9);
+      }
+
+      .photo-card-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+
+      /* Double-Tap Frosted Rose-Gold Heart Bloom (Zero Text) */
+      .card-heart-bloom {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 4;
+      }
+
+      .card-heart-bloom.show {
+        animation: heartBloomPop 0.85s var(--ease-silk) forwards;
+      }
+
+      .card-heart-bloom-circle {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.74);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 18px 40px -10px rgba(156, 91, 105, 0.35);
+      }
+
+      @keyframes heartBloomPop {
+        0% {
+          opacity: 0;
+          transform: scale(0.45);
+        }
+        32% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+        68% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.24);
+        }
+      }
+
+      /* Purely Visual Heart Indicator Dots */
+      .deck-hearts {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 34px;
+      }
+
+      .deck-heart-dot {
+        border: none;
+        background: transparent;
+        color: var(--rose-gold-light);
+        font-size: 0.85rem;
+        opacity: 0.42;
+        cursor: pointer;
+        padding: 4px;
+        line-height: 1;
+        transition:
+          transform 0.32s var(--ease-silk),
+          color 0.3s ease,
+          opacity 0.3s ease;
+      }
+
+      .deck-heart-dot.active {
+        color: var(--dusty-rose);
+        opacity: 1;
+        transform: scale(1.4);
+      }
+
+      /* ==========================================================================
+       8. HYPER-REALISTIC INTERACTIVE ENVELOPES ("SOBRE")
+       ========================================================================== */
+      .envelopes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+        padding-top: 36px;
+      }
+
+      .sobre-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sobre-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+        aspect-ratio: 1.44 / 1;
+        perspective: 1100px;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.65s var(--ease-silk);
+        user-select: none;
+      }
+
+      .sobre-wrapper:hover:not(.is-open) {
+        transform: translateY(-9px) rotateX(1deg) rotateY(-1deg);
+      }
+
+      .sobre-wrapper.is-open {
+        transform: translateY(-5px) scale(1.015);
+      }
+
+      .sobre-wrapper:focus-visible {
+        outline: 2px solid var(--rose-gold-light);
+        outline-offset: 6px;
+      }
+
+      /* 1. Back Lining (Warm Blush/Champagne Inner Envelope Lining) */
+      .sobre-back {
+        position: absolute;
+        inset: 0;
+        border-radius: 10px;
+        background: linear-gradient(
+          155deg,
+          #f8eaee 0%,
+          #f4e6de 55%,
+          #f0dce1 100%
+        );
+        border: 1px solid rgba(200, 155, 155, 0.3);
+        box-shadow:
+          0 22px 44px -18px rgba(156, 91, 105, 0.2),
+          0 6px 16px -6px rgba(38, 31, 33, 0.06);
+        z-index: 1;
+      }
+
+      /* 2. Inner Letter Sheet Tucked Inside Pocket */
+      .sobre-letter-preview {
+        position: absolute;
+        left: 7%;
+        right: 7%;
+        top: 10%;
+        bottom: 8%;
+        background: linear-gradient(180deg, #ffffff 0%, #fdfbfa 100%);
+        border-radius: 8px;
+        border: 1px solid rgba(200, 155, 155, 0.26);
+        box-shadow: 0 6px 18px -6px rgba(38, 31, 33, 0.12);
+        z-index: 2;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateY(0) scale(1);
+        transition:
+          transform 0.72s var(--ease-silk),
+          box-shadow 0.72s var(--ease-silk),
+          opacity 0.2s ease;
+        will-change: transform;
+      }
+
+      .sobre-wrapper.is-lifted .sobre-letter-preview {
+        transform: translateY(-72%) scale(1.05) rotate(-1deg);
+        box-shadow: 0 22px 42px -12px rgba(156, 91, 105, 0.25);
+      }
+
+      .sobre-wrapper.is-flying .sobre-letter-preview {
+        opacity: 0;
+        transform: translateY(-78%) scale(1.08) rotate(-2deg);
+        pointer-events: none;
+      }
+
+      .letter-preview-heart {
+        color: var(--dusty-rose);
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        opacity: 0.85;
+      }
+
+      .letter-preview-line {
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(200, 155, 155, 0.22);
+        margin-bottom: 8px;
+      }
+
+      .letter-preview-line.short {
+        width: 64%;
+      }
+
+      /* 3. Front Folded Pocket (Left, Right & Bottom Triangular Flaps) */
+      .sobre-pocket {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        border-radius: 10px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .pocket-left {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, #ffffff 0%, #faf6f4 100%);
+        clip-path: polygon(0 0, 52% 52%, 0 100%);
+        filter: drop-shadow(2px 0 3px rgba(156, 91, 105, 0.08));
+      }
+
+      .pocket-right {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(255deg, #ffffff 0%, #faf6f4 100%);
+        clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+        filter: drop-shadow(-2px 0 3px rgba(156, 91, 105, 0.08));
+      }
+
+      .pocket-bottom {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          #ffffff 0%,
+          #fdfbfa 70%,
+          #f7f0ed 100%
+        );
+        clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+        filter: drop-shadow(0 -3px 6px rgba(156, 91, 105, 0.1));
+      }
+
+      .pocket-label {
+        position: absolute;
+        bottom: 14px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.05rem;
+        font-style: italic;
+        color: var(--ink-secondary);
+        letter-spacing: 0.02em;
+        z-index: 2;
+      }
+
+      /* 4. Top Pointed Flap with 3D RotateX & 3D Rose-Blush Heart Wax Seal */
+      .sobre-flap-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 58%;
+        transform-origin: top center;
+        transform-style: preserve-3d;
+        z-index: 4;
+        transition: transform 0.68s var(--ease-silk);
+        will-change: transform;
+      }
+
+      .sobre-wrapper.flap-open .sobre-flap-wrap {
+        transform: rotateX(180deg);
+      }
+
+      .sobre-wrapper.flap-behind .sobre-flap-wrap {
+        z-index: 1;
+      }
+
+      .sobre-flap-front,
+      .sobre-flap-back {
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .sobre-flap-front {
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #faf5f3 88%,
+          #f3e8e5 100%
+        );
+        filter: drop-shadow(0 6px 10px rgba(156, 91, 105, 0.14));
+      }
+
+      .sobre-flap-back {
+        background: linear-gradient(180deg, #f6e4e8 0%, #f9eef0 100%);
+        transform: rotateX(180deg);
+      }
+
+      /* Glossy 3D Rose-Blush Heart Wax Seal */
+      .sobre-wax-seal {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        transform: translate(-50%, -50%) scale(1);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        z-index: 5;
+        background: radial-gradient(
+          circle at 30% 26%,
+          #fce9ed 0%,
+          #e5a4b2 38%,
+          #c87b8c 74%,
+          #9c5b69 100%
+        );
+        box-shadow:
+          inset 0 2px 4px rgba(255, 255, 255, 0.6),
+          inset 0 -3px 7px rgba(112, 52, 65, 0.42),
+          0 8px 18px -5px rgba(156, 91, 105, 0.48);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transition:
+          opacity 0.38s ease,
+          transform 0.48s var(--ease-silk);
+      }
+
+      .sobre-wax-seal::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+      }
+
+      .sobre-wrapper.seal-off .sobre-wax-seal {
+        opacity: 0;
+        transform: translate(-50%, -82%) rotate(18deg) scale(0.58);
+      }
+
+      /* ==========================================================================
+       9. FLOATING FULL-SCREEN LETTER OVERLAY (FLIP FROM & BACK TO SOBRE)
+       ========================================================================== */
+      .letter-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        background: rgba(253, 251, 250, 0.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.48s var(--ease-silk);
+      }
+
+      .letter-backdrop.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .floating-letter-sheet {
+        position: fixed;
+        z-index: 310;
+        background: linear-gradient(180deg, #ffffff 0%, #fdfbfa 100%);
+        border: 1px solid var(--hairline-strong);
+        border-radius: 26px;
+        box-shadow:
+          0 36px 90px -20px rgba(156, 91, 105, 0.24),
+          0 10px 30px -10px rgba(38, 31, 33, 0.06);
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        will-change: top, left, width, height, transform, opacity;
+        transform-origin: center bottom;
+        backface-visibility: hidden;
+      }
+
+      .floating-letter-sheet.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .floating-letter-scroll {
+        height: 100%;
+        overflow-y: auto;
+        padding: 44px 42px 38px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 0.38s ease,
+          transform 0.38s var(--ease-silk);
+      }
+
+      .floating-letter-sheet.content-visible .floating-letter-scroll {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .letter-sheet-header {
+        text-align: center;
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .letter-sheet-heart {
+        color: var(--dusty-rose);
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .letter-sheet-date {
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rose-gold);
+      }
+
+      .letter-sheet-title {
+        font-size: clamp(1.9rem, 4vw, 2.45rem);
+        font-style: italic;
+        color: var(--ink-primary);
+        margin-top: 8px;
+      }
+
+      .letter-sheet-salutation {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-style: italic;
+        color: var(--ink-primary);
+        margin-bottom: 14px;
+      }
+
+      .letter-sheet-body p {
+        font-size: 0.96rem;
+        font-weight: 300;
+        color: var(--ink-secondary);
+        line-height: 1.9;
+        margin-bottom: 15px;
+      }
+
+      .letter-sheet-signature {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.55rem;
+        font-style: italic;
+        color: var(--ink-primary);
+        margin-top: 24px;
+      }
+
+      .letter-sheet-actions {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .heartbeat-btn {
+        border: 1px solid var(--hairline-strong);
+        background: linear-gradient(135deg, #ffffff, var(--rose-blush));
+        color: var(--rose-deep);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all 0.25s var(--ease-silk);
+      }
+
+      .heartbeat-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -8px rgba(226, 138, 158, 0.4);
+      }
+
+      .fold-back-btn {
+        border: 1px solid var(--hairline);
+        background: #ffffff;
+        color: var(--ink-secondary);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .fold-back-btn:hover {
+        border-color: var(--rose-gold-light);
+        color: var(--ink-primary);
+        background: var(--bg-pearl);
+      }
+
+      /* ==========================================================================
+       10. SCULPTED HEART MEDALLION ("LITTLE THINGS I ADORE")
+       ========================================================================== */
+      .medallion-section {
+        text-align: center;
+      }
+
+      .medallion-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0 8px;
+      }
+
+      .medallion-btn-wrap {
+        position: relative;
+        width: 164px;
+        height: 164px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+
+      .pulse-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(200, 155, 155, 0.28);
+        animation: ambientRing 3.6s ease-out infinite;
+        pointer-events: none;
+      }
+
+      .pulse-ring.ring-2 {
+        animation-delay: 1.8s;
+      }
+
+      @keyframes ambientRing {
+        0% {
+          transform: scale(0.86);
+          opacity: 0.65;
+        }
+        100% {
+          transform: scale(1.48);
+          opacity: 0;
+        }
+      }
+
+      .pulse-ring-burst {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid var(--dusty-rose);
+        pointer-events: none;
+        animation: burstRing 0.85s var(--ease-silk) forwards;
+      }
+
+      @keyframes burstRing {
+        0% {
+          transform: scale(0.85);
+          opacity: 0.85;
+        }
+        100% {
+          transform: scale(1.75);
+          opacity: 0;
+        }
+      }
+
+      .heart-medallion {
+        position: relative;
+        z-index: 2;
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        border: 1px solid var(--hairline-strong);
+        background: radial-gradient(
+          circle at 30% 25%,
+          #ffffff 0%,
+          rgba(253, 251, 250, 0.94) 55%,
+          var(--rose-blush) 100%
+        );
+        box-shadow: var(--shadow-luxury);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition:
+          transform 0.35s var(--ease-silk),
+          box-shadow 0.35s var(--ease-silk);
+        user-select: none;
+      }
+
+      .heart-medallion:hover {
+        transform: scale(1.06);
+      }
+
+      .heart-medallion:active {
+        transform: scale(0.95);
+      }
+
+      .medallion-tap-lbl {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .reason-display {
+        max-width: 580px;
+        min-height: 105px;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .reason-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+        font-style: italic;
+        color: var(--ink-primary);
+        line-height: 1.38;
+        margin-bottom: 12px;
+        transition:
+          opacity 0.42s var(--ease-silk),
+          filter 0.42s var(--ease-silk),
+          transform 0.42s var(--ease-silk);
+      }
+
+      .reason-text.fading {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(8px);
+      }
+
+      .reason-counter {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        color: var(--rose-gold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .date-picker-section {
+        text-align: center;
+      }
+
+      .date-picker-deck {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        max-width: 860px;
+        margin: 34px auto 20px;
+        perspective: 1400px;
+      }
+
+      .date-choice-card {
+        position: relative;
+        height: 260px;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-lg);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        perspective: 1200px;
+        will-change: transform;
+      }
+
+      .date-choice-card:focus-visible {
+        outline: 2px solid var(--rose-gold-light);
+        outline-offset: 6px;
+      }
+
+      .date-choice-card:disabled {
+        cursor: default;
+      }
+
+      .date-choice-card-inner {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.78s var(--ease-silk);
+      }
+
+      .date-choice-card.is-flipped .date-choice-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .date-card-face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        border: 1px solid var(--hairline-strong);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        text-align: center;
+      }
+
+      .date-card-front {
+        background:
+          radial-gradient(
+            circle at 85% 12%,
+            rgba(255, 255, 255, 0.9),
+            transparent 34%
+          ),
+          linear-gradient(145deg, #f8eaee, #fffdfa 58%, #f5ede6);
+      }
+
+      .date-card-number {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        color: var(--rose-gold);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+
+      .date-card-heart {
+        color: var(--dusty-rose);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3rem;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      .date-card-prompt {
+        color: var(--ink-primary);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.7rem;
+        font-style: italic;
+        line-height: 1.15;
+      }
+
+      .date-card-hint {
+        margin-top: 10px;
+        color: var(--ink-muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .date-card-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(155deg, #ffffff, var(--rose-blush) 100%);
+      }
+
+      .date-card-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .date-card-title {
+        color: var(--ink-primary);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 500;
+        line-height: 1.1;
+      }
+
+      .date-card-description {
+        margin-top: 10px;
+        color: var(--ink-secondary);
+        font-size: 0.8rem;
+        line-height: 1.55;
+      }
+
+      .date-picker-status {
+        min-height: 1.8em;
+        color: var(--rose-deep);
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+
+      .date-shuffle-btn {
+        border: 1px solid var(--hairline);
+        background: linear-gradient(135deg, #ffffff, var(--rose-blush));
+        color: var(--rose-deep);
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          transform 0.25s var(--ease-silk),
+          box-shadow 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .date-shuffle-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px -12px rgba(156, 91, 105, 0.42);
+      }
+
+      .date-shuffle-btn:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .date-screenshot-prompt {
+        max-width: 520px;
+        margin: 18px auto 0;
+        padding: 15px 20px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink-secondary);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+        font-style: italic;
+      }
+
+      .date-choice-card:disabled:not(.is-flipped) {
+        opacity: 0.72;
+      }
+
+      /* ==========================================================================
+       11. RESPONSIVE DESIGN
+       ========================================================================== */
+      @media (max-width: 860px) {
+        .envelopes-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .lock-card {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 26px 24px 24px;
+          text-align: center;
+        }
+        .lock-intro {
+          min-height: 0;
+          align-items: center;
+          padding: 8px 0 0;
+          text-align: center;
+        }
+        .lock-entry {
+          padding: 20px 0 0;
+          border-top: 1px solid rgba(198, 95, 135, 0.2);
+          border-left: 0;
+        }
+        .lock-entry-label {
+          margin-bottom: 16px;
+        }
+        .lock-emblem {
+          margin: 0 auto 14px;
+        }
+        .lock-title {
+          font-size: clamp(1.9rem, 8vw, 2.4rem);
+        }
+        .lock-subtitle {
+          margin-bottom: 0;
+        }
+        .hero-title {
+          font-size: clamp(2.2rem, 10vw, 3rem);
+        }
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+        .section-header h2 {
+          font-size: clamp(1.95rem, 7.8vw, 2.4rem);
+        }
+        .section-header p {
+          font-size: 1rem;
+          line-height: 1.6;
+        }
+        .sticky-nav {
+          top: auto;
+          bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+          width: calc(100% - 20px);
+        }
+        .main-app {
+          padding-bottom: 88px;
+        }
+        .nav-inner {
+          padding: 8px 10px;
+          gap: 6px;
+        }
+        .monogram-crest {
+          font-size: 1.05rem;
+          gap: 4px;
+        }
+        .nav-links {
+          display: flex;
+          min-width: 0;
+          flex: 1;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        .nav-links a {
+          font-size: clamp(0.62rem, 2.1vw, 0.72rem);
+          letter-spacing: 0.03em;
+          white-space: nowrap;
+        }
+        .nav-pill-btn {
+          padding: 7px 8px;
+        }
+        #chimeText {
+          display: none;
+        }
+        .hero-section {
+          padding: 58px 0 42px;
+        }
+        .counter-pill {
+          border-radius: var(--radius-lg);
+          padding: 14px 16px;
+        }
+        .counter-heart-sep {
+          display: none;
+        }
+        .counter-lbl {
+          font-size: 0.68rem;
+          letter-spacing: 0.1em;
+        }
+        .deck-row {
+          gap: 0;
+        }
+        .deck-arrow {
+          position: absolute;
+          top: 50%;
+          width: 40px;
+          height: 40px;
+          font-size: 0.95rem;
+          transform: translateY(-50%);
+        }
+        .deck-arrow:first-child {
+          left: 0;
+        }
+        .deck-arrow:last-child {
+          right: 0;
+        }
+        .deck-arrow:hover {
+          transform: translateY(calc(-50% - 2px)) scale(1.05);
+        }
+        .deck-arrow:active {
+          transform: translateY(-50%) scale(0.92);
+        }
+        .card-deck-stage {
+          width: min(340px, calc(100vw - 56px));
+          max-width: none;
+          height: clamp(380px, 115vw, 455px);
+        }
+        .floating-letter-scroll {
+          padding: 30px 24px 26px;
+        }
+        .date-picker-deck {
+          gap: 10px;
+        }
+        .date-choice-card {
+          height: 240px;
+        }
+        .date-card-face {
+          padding: 14px 10px;
+        }
+        .date-card-number {
+          top: 12px;
+          left: 12px;
+          font-size: 0.64rem;
+        }
+        .date-card-prompt {
+          font-size: 1.35rem;
+        }
+        .date-card-hint {
+          font-size: 0.64rem;
+          letter-spacing: 0.06em;
+        }
+        .date-card-title {
+          font-size: clamp(1rem, 4vw, 1.45rem);
+        }
+        .date-card-description {
+          font-size: 0.68rem;
+          line-height: 1.4;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .nav-inner {
+          padding-right: 8px;
+          padding-left: 8px;
+          gap: 5px;
+        }
+        .monogram-crest {
+          font-size: 1rem;
+        }
+        .nav-links {
+          gap: 3px;
+        }
+        .nav-links a {
+          font-size: 0.64rem;
+          letter-spacing: 0.02em;
+        }
+        .nav-pill-btn {
+          padding: 7px;
+        }
+        .lock-screen {
+          padding: 16px;
+        }
+        .lock-card {
+          padding: 22px 18px 20px;
+          gap: 17px;
+        }
+        .keypad {
+          grid-template-columns: repeat(3, 58px);
+          gap: 10px;
+        }
+        .key-btn {
+          width: 58px;
+          height: 52px;
+          border-radius: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-delay: 0ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-delay: 0ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="locked">
+    <!-- Shared SVG Gradients -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="roseBlushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f9ecef" />
+          <stop offset="50%" stop-color="#e5a4b2" />
+          <stop offset="100%" stop-color="#e28a9e" />
+        </linearGradient>
+        <linearGradient
+          id="roseGoldGlowGrad"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stop-color="#f7e4e8" />
+          <stop offset="50%" stop-color="#e28a9e" />
+          <stop offset="100%" stop-color="#9c5b69" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Pastel Aurora Backdrop & Silk Grain -->
+    <div class="aurora-backdrop" aria-hidden="true">
+      <div class="aurora-orb orb-blush"></div>
+      <div class="aurora-orb orb-lavender"></div>
+      <div class="aurora-orb orb-peach"></div>
+      <div class="aurora-orb orb-champagne"></div>
+    </div>
+    <div class="silk-grain" aria-hidden="true"></div>
+
+    <!-- Floating Micro-Heart Particles Canvas -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- ========================================================================
+       1. ANNIVERSARY DATE PASSCODE LOCK SCREEN
+       ======================================================================== -->
+    <div
+      class="lock-screen"
+      id="lockScreen"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Anniversary Passcode"
+    >
+      <div class="lock-card-outer" id="lockCardOuter">
+        <div class="lock-card">
+          <div class="lock-intro">
+            <div class="lock-emblem" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M14 23.5C14 23.5 4 17.2 4 10.3C4 6.8 6.7 4.2 10 4.2C11.9 4.2 13.4 5.2 14 6.6C14.6 5.2 16.1 4.2 18 4.2C21.3 4.2 24 6.8 24 10.3C24 17.2 14 23.5 14 23.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14 20.4C14 20.4 7 15.8 7 10.8C7 8.6 8.7 7 10.7 7C12.1 7 13.3 7.8 14 9C14.7 7.8 15.9 7 17.3 7C19.3 7 21 8.6 21 10.8C21 15.8 14 20.4 14 20.4Z"
+                  stroke="currentColor"
+                  stroke-width="0.9"
+                  opacity="0.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <span class="lock-kicker">A private little world</span>
+            <h1 class="serif lock-title">Our Little World</h1>
+            <p class="lock-subtitle">Our date is the key · MMDDYY</p>
+          </div>
+
+          <div class="lock-entry">
+            <span class="lock-entry-label">Enter our special date</span>
+            <div class="heart-indicators" id="heartIndicators"></div>
+            <p class="lock-feedback" id="lockFeedback">
+              Enter our date to unlock this little world ♡
+            </p>
+
+            <button class="hint-toggle-btn" id="hintToggleBtn" type="button">
+              <span>♡</span>
+              <span id="hintLabel">Need a hint?</span>
+            </button>
+
+            <div class="keypad" id="keypad">
+              <button class="key-btn" data-key="1" type="button">1</button>
+              <button class="key-btn" data-key="2" type="button">2</button>
+              <button class="key-btn" data-key="3" type="button">3</button>
+              <button class="key-btn" data-key="4" type="button">4</button>
+              <button class="key-btn" data-key="5" type="button">5</button>
+              <button class="key-btn" data-key="6" type="button">6</button>
+              <button class="key-btn" data-key="7" type="button">7</button>
+              <button class="key-btn" data-key="8" type="button">8</button>
+              <button class="key-btn" data-key="9" type="button">9</button>
+              <button
+                class="key-btn action-key"
+                data-action="clear"
+                type="button"
+              >
+                Clear
+              </button>
+              <button class="key-btn" data-key="0" type="button">0</button>
+              <button
+                class="key-btn action-key"
+                data-action="back"
+                type="button"
+                aria-label="Backspace"
+              >
+                ⌫
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+       2. MAIN WEBSITE
+       ======================================================================== -->
+    <div class="main-app" id="mainApp">
+      <!-- Floating Navigation Bar -->
+      <nav class="sticky-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="#top" class="monogram-crest" id="navMonogram">
+            <span>A</span><span class="monogram-heart">♡</span><span>M</span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#memories">Memories</a>
+            <a href="#letters">Letters</a>
+
+            <a href="#always">Always</a>
+
+            <a href="#datePick">Date</a>
+          </div>
+
+          <button
+            class="nav-pill-btn active"
+            id="chimeToggleBtn"
+            type="button"
+            aria-label="Toggle chime"
+          >
+            <span>♪</span>
+            <span id="chimeText">Chime On</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Editorial Hero & Heartbeat Counter -->
+      <header class="hero-section" id="top">
+        <div class="container">
+          <span class="micro-label">Happy Monthsary</span>
+          <h1 class="hero-title">Happy Monthsary, Mahal</h1>
+          <p class="hero-subtitle">
+            In a quiet world of soft mornings and gentle laughter, loving you
+            remains my sweetest dream.
+          </p>
+
+          <!-- Animated SVG Heartbeat EKG Line -->
+          <div class="ekg-wrap" aria-hidden="true">
+            <svg class="ekg-svg" viewBox="0 0 420 56">
+              <path
+                class="ekg-path"
+                d="M0,30 L125,30 L138,30 L146,18 L154,40 L164,12 L173,30 L188,30 C192,16 205,13 210,23 C215,13 228,16 232,30 C235,40 218,48 210,52 C202,48 185,40 188,30 M232,30 L248,30 L256,22 L263,36 L271,30 L420,30"
+              />
+            </svg>
+          </div>
+
+          <!-- Live Relationship Timer: Months, Days, Hours, Minutes, Seconds -->
+          <div class="counter-pill reveal">
+            <div class="counter-unit">
+              <span class="counter-num" id="tMonths">00</span>
+              <span class="counter-lbl">Months</span>
+            </div>
+            <span class="counter-heart-sep">♡</span>
+            <div class="counter-unit">
+              <span class="counter-num" id="tDays">00</span>
+              <span class="counter-lbl">Days</span>
+            </div>
+            <span class="counter-heart-sep">♡</span>
+            <div class="counter-unit">
+              <span class="counter-num" id="tHours">00</span>
+              <span class="counter-lbl">Hours</span>
+            </div>
+            <span class="counter-heart-sep">♡</span>
+            <div class="counter-unit">
+              <span class="counter-num" id="tMinutes">00</span>
+              <span class="counter-lbl">Min</span>
+            </div>
+            <span class="counter-heart-sep">♡</span>
+            <div class="counter-unit">
+              <span class="counter-num" id="tSeconds">00</span>
+              <span class="counter-lbl">Sec</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. SWIPEABLE PHOTO CARD STACK SLIDER (PURE PICTURES — NO DESCRIPTIONS) -->
+      <section id="memories">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="micro-label">Our Moments</span>
+            <h2>Swipe Our <em>Memories</em></h2>
+            <p>
+              Drag left or right like physical photo cards, or double-tap any
+              photograph.
+            </p>
+          </div>
+
+          <div class="deck-wrapper reveal">
+            <div class="deck-row">
+              <button
+                class="deck-arrow"
+                id="deckPrevBtn"
+                type="button"
+                aria-label="Previous photo"
+              >
+                ←
+              </button>
+              <div class="card-deck-stage" id="cardDeckStage"></div>
+              <button
+                class="deck-arrow"
+                id="deckNextBtn"
+                type="button"
+                aria-label="Next photo"
+              >
+                →
+              </button>
+            </div>
+            <div class="deck-hearts" id="deckHearts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HYPER-REALISTIC INTERACTIVE ENVELOPES ("SOBRE") -->
+      <section id="letters">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="micro-label">Sealed With Love</span>
+            <h2>Open a <em>Letter</em></h2>
+            <p>
+              Tap any cotton-paper envelope to break the wax seal and lift the
+              letter inside.
+            </p>
+          </div>
+
+          <div class="envelopes-grid" id="envelopesGrid"></div>
+        </div>
+      </section>
+
+      <!-- 5. SCULPTED HEART MEDALLION ("LITTLE THINGS I ADORE") -->
+      <section id="always" class="medallion-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="micro-label">Always You</span>
+            <h2>Little Things I <em>Adore</em></h2>
+            <p>
+              Tap the heart and I'll tell you one of the little things I love
+              about us.
+            </p>
+          </div>
+
+          <div class="medallion-stage reveal">
+            <div class="medallion-btn-wrap" id="medallionWrap">
+              <span class="pulse-ring"></span>
+              <span class="pulse-ring ring-2"></span>
+              <button
+                class="heart-medallion"
+                id="heartMedallionBtn"
+                type="button"
+                aria-label="Reveal next reason"
+              >
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 28 28"
+                  fill="url(#roseBlushGrad)"
+                >
+                  <path
+                    d="M14 24C14 24 3.5 17.4 3.5 10.2C3.5 6.6 6.3 3.8 9.8 3.8C11.8 3.8 13.3 4.8 14 6.3C14.7 4.8 16.2 3.8 18.2 3.8C21.7 3.8 24.5 6.6 24.5 10.2C24.5 17.4 14 24 14 24Z"
+                    stroke="#c89b9b"
+                    stroke-width="1"
+                  />
+                </svg>
+                <span class="medallion-tap-lbl">Tap Heart</span>
+              </button>
+            </div>
+
+            <div class="reason-display">
+              <p class="reason-text" id="reasonText"></p>
+              <span class="reason-counter" id="reasonCounter">01 / 08</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="datePick" class="date-picker-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="micro-label">A Little Plan For Tomorrow</span>
+            <h2>Pick Our <em>Date</em></h2>
+            <p>
+              Shuffle the cards for four seconds, then pick one to find out what
+              we're doing tomorrow.
+            </p>
+          </div>
+          <div
+            class="date-picker-deck"
+            id="datePickerDeck"
+            aria-label="Tomorrow's date cards"
+          ></div>
+          <p
+            class="date-picker-status"
+            id="datePickerStatus"
+            aria-live="polite"
+            tabindex="-1"
+          >
+            Ready when you are, Mahal ♡
+          </p>
+          <button class="date-shuffle-btn" id="dateShuffleBtn" type="button">
+            Shuffle our date cards
+          </button>
+          <p class="date-screenshot-prompt" id="dateScreenshotPrompt" hidden>
+            Take a screenshot of your card and send it to me so I know what our
+            date is ♡
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================================
+       FLOATING FULL-SCREEN LETTER SHEET (FLIP ANIMATES FROM & BACK TO SOBRE)
+       ======================================================================== -->
+    <div class="letter-backdrop" id="letterBackdrop"></div>
+    <div
+      class="floating-letter-sheet"
+      id="floatingLetterSheet"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="sheetTitle"
+    >
+      <div class="floating-letter-scroll">
+        <div class="letter-sheet-header">
+          <span class="letter-sheet-heart">♡</span>
+          <span class="letter-sheet-date" id="sheetDate"
+            >November 13, 2023</span
+          >
+          <h3 class="serif letter-sheet-title" id="sheetTitle">
+            Letter I — For You
+          </h3>
+        </div>
+
+        <p class="letter-sheet-salutation" id="sheetSalutation">
+          My dearest love,
+        </p>
+        <div class="letter-sheet-body" id="sheetBody"></div>
+        <p class="letter-sheet-signature" id="sheetSignature">Forever yours,</p>
+
+        <div class="letter-sheet-actions">
+          <button class="heartbeat-btn" id="sheetHeartbeatBtn" type="button">
+            <span>♥</span>
+            <span>Send a Heartbeat</span>
+          </button>
+          <button class="fold-back-btn" id="foldBackBtn" type="button">
+            Fold back into envelope
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+       VANILLA JAVASCRIPT — EASY CONFIG, CARD STACK PHYSICS & SOBRE FLIP ENGINE
+       ======================================================================== -->
+    <script>
+      const motionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+
+      function afterMotion(delay, callback) {
+        return window.setTimeout(
+          callback,
+          motionPreference.matches ? 0 : delay,
+        );
+      }
+
+      /* ========================================================================
+       1. EASY CUSTOMIZATION CONFIG (Edit your date, photos, letters & reasons)
+       ======================================================================== */
+      const CONFIG = {
+        passcode: "111323",
+        passcodeHint: "MMDDYY • Nov 13, 2023 (111323)",
+        initials: { left: "R", right: "C" },
+        startDate: "2023-11-13T00:00:00",
+
+        // Photos uploaded to the assets folder.
+        photos: [
+          "assets/11d0166d-b571-4e4e-91e8-a45e947c48e9.jpg",
+          "assets/6d5f5946-353c-4039-baa4-bf15634f45ac.jpg",
+          "assets/6fcd5c32-6583-496b-82b0-a5efa6e435df.jpg",
+          "assets/86b0cfb7-f787-41d5-9d50-27fd105c48c5.jpg",
+          "assets/b5b5bc4e-35c3-45d1-bc5d-ae86f0183cf1.jpg",
+          "assets/c9ef92dc-f1f1-417e-9ae4-370d594f86a7.jpg",
+          "assets/e753ea8c-a630-40c8-803f-9c3faf26c6bb.jpg",
+        ],
+
+        // 3 Luxury Cotton-Paper Letters ("Sobre")
+        letters: [
+          {
+            label: "Letter I — For You",
+            date: "Happy Monthsary",
+            salutation: "My dearest love,",
+            body: [
+              "I just want to remind you how grateful I am to have you in my life. Every moment with you is something I treasure, whether we're laughing together, sharing stories, having random conversations, or even dealing with misunderstandings.",
+              "I know we're not perfect, and there will be times when things get difficult, but I hope we always choose to understand each other, communicate, and stay together through everything.",
+              "Thank you for being my happiness, my comfort, and my favorite person. I may not always find the perfect words to express how much I love you, but I hope my actions will always remind you that you're someone I never want to lose.",
+            ],
+            signature: "All my love, always",
+          },
+          {
+            label: "Letter II — My Promise",
+            date: "For Every Season",
+            salutation: "To the one who holds my heart,",
+            body: [
+              "I cannot promise that I'll be perfect, and I cannot promise that we'll never have difficult days. But I can promise you that I'll always do my best to make this relationship work.",
+              "I promise to keep choosing you, even on days when things aren't easy. I promise to listen when you need someone to hear you, to understand your feelings instead of dismissing them, and to never make you feel like your emotions don't matter.",
+              "I promise to be patient with you, to grow with you, and to learn from my mistakes. When we have misunderstandings, I won't let my pride become more important than our relationship. I'll choose communication over silence, understanding over arguments, and love over ego.",
+              "And most importantly, I promise that I won't stop growing—not just for myself, but also for the future we hope to build together.",
+              "I don't know exactly what the future holds for us, but I hope that when we look back someday, we'll be proud that we never gave up on each other.",
+            ],
+            emphasis:
+              "I promise to keep choosing you, loving you, and building a future with you, one day at a time.",
+            signature: "Forever yours,",
+          },
+          {
+            label: "Letter III — Always Us",
+            date: "Open Whenever You Miss Me",
+            salutation: "Sweetheart,",
+            body: [
+              "I hope you know that when I say I want an always with you, I mean it with all my heart. I don't just want you in the beautiful moments, when everything feels easy and everything is going right. I want you in every season of life, even during the days when things get complicated, when we misunderstand each other, and when loving each other requires a little more patience.",
+              "I don't want a perfect love story. I want our love story. The kind where we make mistakes, learn from them, forgive each other, and continue growing together. I want us to experience new things, reach our dreams, laugh at silly moments, travel to places we've never been, and create memories that we'll look back on someday with smiles.",
+            ],
+            signature: "Always close to you,",
+          },
+        ],
+
+        dateIdeas: [
+          {
+            name: "Samgyup",
+            icon: "🥩",
+            description:
+              "A cozy samgyup date, sharing good food and all our favorite little moments.",
+          },
+          {
+            name: "Unli Wings",
+            icon: "🍗",
+            description:
+              "Unlimited wings, lots of laughs, and a whole date together.",
+          },
+          {
+            name: "SM Nuvali",
+            icon: "♡",
+            description: "A sweet little date together at SM Nuvali.",
+          },
+        ],
+
+        // Reasons for the Interactive Heart Medallion
+        reasons: [
+          "I love that I can tell you the little things on my mind and somehow feel lighter after.",
+          "Your laugh is one of those sounds I could never get tired of.",
+          "Even an ordinary day feels special when I get to spend it with you.",
+          "I love how we can be silly together and still talk about the things that matter.",
+          "When life gets a bit heavy, knowing you're there makes it easier to face.",
+          "I love the small ways you care for me, even when you don't realize I'm noticing.",
+          "No matter how many times we misunderstand each other, I still want to find our way back.",
+          "If I get to keep making little memories with you, I'm already happy.",
+        ],
+      };
+
+      /* ========================================================================
+       2. HYDRATE INITIALS
+       ======================================================================== */
+      document.getElementById("navMonogram").innerHTML =
+        `<span>${CONFIG.initials.left}</span><span class="monogram-heart">♡</span><span>${CONFIG.initials.right}</span>`;
+
+      /* ========================================================================
+       3. WEB AUDIO SOFT HARP CHIME ENGINE
+       ======================================================================== */
+      let chimeEnabled = true;
+      let audioCtx = null;
+
+      function playHarpNotes(
+        freqs = [523.25],
+        spacing = 0.075,
+        volume = 0.042,
+      ) {
+        if (!chimeEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          freqs.forEach((freq, i) => {
+            const t = audioCtx.currentTime + i * spacing;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(volume, t + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.9);
+          });
+        } catch (e) {
+          // Ignore if browser blocks audio before first gesture
+        }
+      }
+
+      const chimeToggleBtn = document.getElementById("chimeToggleBtn");
+      const chimeText = document.getElementById("chimeText");
+      chimeToggleBtn.addEventListener("click", () => {
+        chimeEnabled = !chimeEnabled;
+        chimeToggleBtn.classList.toggle("active", chimeEnabled);
+        chimeText.textContent = chimeEnabled ? "Chime On" : "Chime Off";
+        if (chimeEnabled) playHarpNotes([587.33, 739.99, 880], 0.07);
+      });
+
+      /* ========================================================================
+       4. ANNIVERSARY DATE PASSCODE LOCK SCREEN
+       ======================================================================== */
+      const lockScreen = document.getElementById("lockScreen");
+      const lockCardOuter = document.getElementById("lockCardOuter");
+      const lockFeedback = document.getElementById("lockFeedback");
+      const heartIndicators = document.getElementById("heartIndicators");
+      const hintToggleBtn = document.getElementById("hintToggleBtn");
+      const hintLabel = document.getElementById("hintLabel");
+      const mainApp = document.getElementById("mainApp");
+
+      const keypadScale = [523.25, 587.33, 659.25, 739.99, 783.99, 880];
+      let enteredCode = "";
+      let isUnlocked = false;
+      let isChecking = false;
+      let hintVisible = false;
+
+      function buildHeartIndicators() {
+        heartIndicators.innerHTML = "";
+        for (let i = 0; i < CONFIG.passcode.length; i++) {
+          const slot = document.createElement("span");
+          slot.className = "heart-slot";
+          slot.innerHTML = '<span class="date-slot-dot"></span>';
+          heartIndicators.appendChild(slot);
+        }
+      }
+      buildHeartIndicators();
+
+      hintToggleBtn.addEventListener("click", () => {
+        hintVisible = !hintVisible;
+        hintLabel.textContent = hintVisible
+          ? CONFIG.passcodeHint
+          : "Need a hint?";
+      });
+
+      function updateHearts(state = "") {
+        heartIndicators.querySelectorAll(".heart-slot").forEach((slot, i) => {
+          slot.className = "heart-slot";
+          if (i < enteredCode.length) {
+            slot.classList.add("filled");
+            if (state) slot.classList.add(state);
+          }
+        });
+      }
+
+      function addDigit(digit) {
+        if (
+          isUnlocked ||
+          isChecking ||
+          enteredCode.length >= CONFIG.passcode.length
+        )
+          return;
+        const idx = enteredCode.length;
+        enteredCode += digit;
+        updateHearts();
+        playHarpNotes([keypadScale[idx % keypadScale.length]], 0, 0.035);
+        if (enteredCode.length === CONFIG.passcode.length) verifyPasscode();
+      }
+
+      function removeDigit() {
+        if (isUnlocked || isChecking) return;
+        enteredCode = enteredCode.slice(0, -1);
+        updateHearts();
+        lockFeedback.textContent =
+          "Enter our date to unlock this little world ♡";
+        lockFeedback.className = "lock-feedback";
+      }
+
+      function clearDigits() {
+        if (isUnlocked || isChecking) return;
+        enteredCode = "";
+        updateHearts();
+        lockFeedback.textContent =
+          "Enter our date to unlock this little world ♡";
+        lockFeedback.className = "lock-feedback";
+      }
+
+      function verifyPasscode() {
+        isChecking = true;
+        if (enteredCode === CONFIG.passcode) {
+          updateHearts("success");
+          lockFeedback.textContent = "Unlocked — welcome to our little world ♡";
+          lockFeedback.className = "lock-feedback success";
+
+          playHarpNotes([523.25, 659.25, 783.99, 1046.5], 0.085, 0.052);
+          const rect = lockCardOuter.getBoundingClientRect();
+          spawnHeartBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            32,
+          );
+
+          afterMotion(740, () => {
+            isUnlocked = true;
+            isChecking = false;
+            lockScreen.classList.add("unlocked");
+            document.body.classList.remove("locked");
+            mainApp.classList.add("visible");
+          });
+        } else {
+          updateHearts("error");
+          lockFeedback.textContent = "Not quite, love — try our special date ♡";
+          lockFeedback.className = "lock-feedback error";
+          lockCardOuter.classList.add("error-tint");
+          lockCardOuter.classList.remove("shake");
+          void lockCardOuter.offsetWidth;
+          lockCardOuter.classList.add("shake");
+
+          afterMotion(560, () => {
+            enteredCode = "";
+            updateHearts();
+            lockCardOuter.classList.remove("error-tint");
+            isChecking = false;
+          });
+        }
+      }
+
+      document.getElementById("keypad").addEventListener("click", (e) => {
+        const btn = e.target.closest(".key-btn");
+        if (!btn) return;
+        const key = btn.getAttribute("data-key");
+        const action = btn.getAttribute("data-action");
+        if (key !== null) addDigit(key);
+        if (action === "back") removeDigit();
+        if (action === "clear") clearDigits();
+      });
+
+      /* ========================================================================
+       5. LIVE RELATIONSHIP TIMER (MONTHS, DAYS, HOURS, MINUTES, SECONDS)
+       ======================================================================== */
+      const startDateObj = new Date(CONFIG.startDate);
+
+      function updateCounter() {
+        const now = new Date();
+        if (now < startDateObj) {
+          ["tMonths", "tDays", "tHours", "tMinutes", "tSeconds"].forEach(
+            (id) => {
+              document.getElementById(id).textContent = "00";
+            },
+          );
+          return;
+        }
+
+        let months =
+          (now.getFullYear() - startDateObj.getFullYear()) * 12 +
+          (now.getMonth() - startDateObj.getMonth());
+        let anchor = new Date(startDateObj.getTime());
+        anchor.setMonth(anchor.getMonth() + months);
+        if (anchor > now) {
+          months -= 1;
+          anchor = new Date(startDateObj.getTime());
+          anchor.setMonth(anchor.getMonth() + months);
+        }
+
+        let diff = Math.max(0, now - anchor);
+        const days = Math.floor(diff / 86400000);
+        diff -= days * 86400000;
+        const hours = Math.floor(diff / 3600000);
+        diff -= hours * 3600000;
+        const minutes = Math.floor(diff / 60000);
+        diff -= minutes * 60000;
+        const seconds = Math.floor(diff / 1000);
+
+        document.getElementById("tMonths").textContent = String(
+          months,
+        ).padStart(2, "0");
+        document.getElementById("tDays").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("tHours").textContent = String(hours).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("tMinutes").textContent = String(
+          minutes,
+        ).padStart(2, "0");
+        document.getElementById("tSeconds").textContent = String(
+          seconds,
+        ).padStart(2, "0");
+      }
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      /* ========================================================================
+       6. SWIPEABLE PHOTO CARD STACK SLIDER (PURE PICTURES — ZERO TEXT)
+       ======================================================================== */
+      const deckStage = document.getElementById("cardDeckStage");
+      const deckHearts = document.getElementById("deckHearts");
+      const deckPrevBtn = document.getElementById("deckPrevBtn");
+      const deckNextBtn = document.getElementById("deckNextBtn");
+
+      let deckOrder = CONFIG.photos.map((_, i) => i);
+      let cardElements = [];
+      let isDeckAnimating = false;
+
+      // Organic tilt angles for stacked cards behind the top card
+      const stackTilts = [0, -2.6, 2.4, -1.8];
+
+      function buildPhotoDeck() {
+        deckStage.innerHTML = "";
+        deckHearts.innerHTML = "";
+        cardElements = [];
+
+        CONFIG.photos.forEach((url, idx) => {
+          const card = document.createElement("div");
+          card.className = "photo-card";
+          card.dataset.index = idx;
+          card.innerHTML = `
+          <div class="photo-card-inner">
+            <img src="${url}" alt="Memory ${idx + 1}" draggable="false" onerror="this.style.opacity='0'" />
+            <div class="card-heart-bloom">
+              <div class="card-heart-bloom-circle">
+                <svg width="42" height="42" viewBox="0 0 28 28" fill="url(#roseBlushGrad)">
+                  <path d="M14 24C14 24 3.5 17.4 3.5 10.2C3.5 6.6 6.3 3.8 9.8 3.8C11.8 3.8 13.3 4.8 14 6.3C14.7 4.8 16.2 3.8 18.2 3.8C21.7 3.8 24.5 6.6 24.5 10.2C24.5 17.4 14 24 14 24Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+          deckStage.appendChild(card);
+          cardElements.push(card);
+
+          // Purely visual heart indicator dot
+          const dot = document.createElement("button");
+          dot.className = "deck-heart-dot" + (idx === 0 ? " active" : "");
+          dot.type = "button";
+          dot.textContent = "♥";
+          dot.setAttribute("aria-label", `Photo ${idx + 1}`);
+          dot.addEventListener("click", () => jumpToPhoto(idx));
+          deckHearts.appendChild(dot);
+        });
+
+        layoutDeck(false);
+      }
+
+      function layoutDeck(animate = true, dragProgress = 0) {
+        const total = deckOrder.length;
+        const visibleDepth = 4;
+
+        deckOrder.forEach((photoIdx, pos) => {
+          const card = cardElements[photoIdx];
+          if (!card) return;
+
+          card.style.transition = animate
+            ? "transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease"
+            : "none";
+
+          if (pos === 0) {
+            card.style.zIndex = total + 2;
+            card.style.opacity = "1";
+            card.style.pointerEvents = "auto";
+            card.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+          } else if (pos < visibleDepth) {
+            // Dynamically lift and straighten the next card underneath as top card is dragged
+            const effectivePos = Math.max(0, pos - dragProgress);
+            const scale = 1 - effectivePos * 0.055;
+            const y = effectivePos * 14;
+            const rot = stackTilts[pos] * (1 - dragProgress * 0.85);
+            card.style.zIndex = total - pos;
+            card.style.opacity = String(1 - effectivePos * 0.14);
+            card.style.pointerEvents = "none";
+            card.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
+          } else {
+            card.style.zIndex = 1;
+            card.style.opacity = "0";
+            card.style.pointerEvents = "none";
+            card.style.transform = "translate3d(0, 42px, 0) scale(0.82)";
+          }
+        });
+
+        // Update active heart dot
+        const activeIdx = deckOrder[0];
+        deckHearts.querySelectorAll(".deck-heart-dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === activeIdx);
+        });
+      }
+
+      function swipeTopCard(direction = 1) {
+        if (isDeckAnimating) return;
+        isDeckAnimating = true;
+
+        const topIdx = deckOrder[0];
+        const topCard = cardElements[topIdx];
+        const rect = topCard.getBoundingClientRect();
+
+        // Launch card gracefully off-screen with arc & gentle spin
+        topCard.style.transition =
+          "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease";
+        topCard.style.transform = `translate3d(${direction * 420}px, -28px, 0) rotate(${direction * 18}deg) scale(0.92)`;
+        topCard.style.opacity = "0";
+
+        // Tiny burst of translucent rose-gold hearts + soft chime
+        spawnHeartBurst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          7,
+        );
+        playHarpNotes(
+          direction > 0 ? [587.33, 739.99] : [587.33, 493.88],
+          0.055,
+          0.032,
+        );
+
+        // Cycle card to back of deck smoothly
+        afterMotion(280, () => {
+          deckOrder.push(deckOrder.shift());
+          topCard.style.transition = "none";
+          topCard.style.transform = "translate3d(0, 42px, 0) scale(0.82)";
+          layoutDeck(true, 0);
+          isDeckAnimating = false;
+        });
+      }
+
+      function bringPreviousCard() {
+        if (isDeckAnimating) return;
+        isDeckAnimating = true;
+
+        const lastIdx = deckOrder.pop();
+        deckOrder.unshift(lastIdx);
+        const card = cardElements[lastIdx];
+
+        card.style.transition = "none";
+        card.style.zIndex = deckOrder.length + 5;
+        card.style.opacity = "0";
+        card.style.transform =
+          "translate3d(-340px, -20px, 0) rotate(-14deg) scale(0.92)";
+        void card.offsetWidth;
+
+        playHarpNotes([523.25, 659.25], 0.055, 0.032);
+        layoutDeck(true, 0);
+
+        afterMotion(420, () => {
+          isDeckAnimating = false;
+        });
+      }
+
+      function jumpToPhoto(targetIdx) {
+        if (isDeckAnimating || deckOrder[0] === targetIdx) return;
+        while (deckOrder[0] !== targetIdx) {
+          deckOrder.push(deckOrder.shift());
+        }
+        playHarpNotes([587.33, 739.99], 0.055, 0.032);
+        layoutDeck(true, 0);
+      }
+
+      // Full Pointer Drag/Swipe Physics + Double-Tap Heart Bloom
+      let dragFrame = 0;
+      let dragState = {
+        active: false,
+        startX: 0,
+        startY: 0,
+        pointerX: 0,
+        pointerY: 0,
+        dx: 0,
+        startTime: 0,
+        pointerId: null,
+        card: null,
+        lastTapTime: 0,
+      };
+
+      deckStage.addEventListener("pointerdown", (e) => {
+        if (isDeckAnimating || !e.isPrimary) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        const topCard = cardElements[deckOrder[0]];
+        if (!topCard || !topCard.contains(e.target)) return;
+
+        dragState.active = true;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.pointerX = e.clientX;
+        dragState.pointerY = e.clientY;
+        dragState.dx = 0;
+        dragState.startTime = performance.now();
+        dragState.pointerId = e.pointerId;
+        dragState.card = topCard;
+
+        topCard.classList.add("is-dragging");
+        topCard.style.transition = "none";
+        topCard.setPointerCapture(e.pointerId);
+      });
+
+      function updateCardDrag() {
+        dragFrame = 0;
+        if (!dragState.active || !dragState.card) return;
+
+        const dx = dragState.pointerX - dragState.startX;
+        const dy = (dragState.pointerY - dragState.startY) * 0.22;
+        dragState.dx = dx;
+
+        // Natural tilt & slight vertical arc
+        const rotate = dx * 0.065;
+        const arcY = -Math.min(24, Math.abs(dx) * 0.08) + dy;
+        dragState.card.style.transform = `translate3d(${dx}px, ${arcY}px, 0) rotate(${rotate}deg)`;
+
+        // Dynamically scale/straighten next card underneath
+        const progress = Math.min(1, Math.abs(dx) / 170);
+        deckOrder.forEach((photoIdx, pos) => {
+          if (pos > 0 && pos < 4) {
+            const c = cardElements[photoIdx];
+            const effectivePos = Math.max(0, pos - progress);
+            const scale = 1 - effectivePos * 0.055;
+            const y = effectivePos * 14;
+            const rot = stackTilts[pos] * (1 - progress * 0.85);
+            c.style.transition = "none";
+            c.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
+            c.style.opacity = String(1 - effectivePos * 0.14);
+          }
+        });
+      }
+
+      deckStage.addEventListener("pointermove", (e) => {
+        if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+        dragState.pointerX = e.clientX;
+        dragState.pointerY = e.clientY;
+        if (!dragFrame) dragFrame = requestAnimationFrame(updateCardDrag);
+      });
+
+      function endCardDrag(e) {
+        if (
+          !dragState.active ||
+          !dragState.card ||
+          e.pointerId !== dragState.pointerId
+        )
+          return;
+
+        dragState.pointerX = e.clientX;
+        dragState.pointerY = e.clientY;
+        if (dragFrame) {
+          cancelAnimationFrame(dragFrame);
+          dragFrame = 0;
+        }
+        updateCardDrag();
+
+        const card = dragState.card;
+        const dx = dragState.dx;
+        const elapsed = Math.max(1, performance.now() - dragState.startTime);
+        const velocity = Math.abs(dx) / elapsed;
+
+        card.classList.remove("is-dragging");
+        dragState.active = false;
+        dragState.card = null;
+        dragState.pointerId = null;
+
+        // Double-tap detection (minimal movement)
+        if (Math.abs(dx) < 8) {
+          const now = performance.now();
+          if (now - dragState.lastTapTime < 340) {
+            const bloom = card.querySelector(".card-heart-bloom");
+            if (bloom) {
+              bloom.classList.remove("show");
+              void bloom.offsetWidth;
+              bloom.classList.add("show");
+            }
+            playHarpNotes([659.25, 880], 0.06, 0.042);
+            dragState.lastTapTime = 0;
+          } else {
+            dragState.lastTapTime = now;
+          }
+          layoutDeck(true, 0);
+          return;
+        }
+
+        const swipeThreshold = Math.max(
+          64,
+          Math.min(110, card.offsetWidth * 0.24),
+        );
+        if (Math.abs(dx) > swipeThreshold || velocity > 0.55) {
+          swipeTopCard(dx > 0 ? 1 : -1);
+        } else {
+          layoutDeck(true, 0);
+        }
+      }
+
+      function cancelCardDrag(e) {
+        if (
+          !dragState.active ||
+          !dragState.card ||
+          e.pointerId !== dragState.pointerId
+        )
+          return;
+
+        if (dragFrame) {
+          cancelAnimationFrame(dragFrame);
+          dragFrame = 0;
+        }
+        dragState.card.classList.remove("is-dragging");
+        dragState.active = false;
+        dragState.card = null;
+        dragState.pointerId = null;
+        dragState.dx = 0;
+        layoutDeck(true, 0);
+      }
+
+      deckStage.addEventListener("pointerup", endCardDrag);
+      deckStage.addEventListener("pointercancel", cancelCardDrag);
+
+      deckNextBtn.addEventListener("click", () => swipeTopCard(1));
+      deckPrevBtn.addEventListener("click", () => bringPreviousCard());
+
+      buildPhotoDeck();
+
+      /* ========================================================================
+       7. HYPER-REALISTIC INTERACTIVE ENVELOPES ("SOBRE") + FLIP LIFT ENGINE
+       ======================================================================== */
+      const envelopesGrid = document.getElementById("envelopesGrid");
+      const letterBackdrop = document.getElementById("letterBackdrop");
+      const floatingSheet = document.getElementById("floatingLetterSheet");
+      const foldBackBtn = document.getElementById("foldBackBtn");
+      const sheetHeartbeatBtn = document.getElementById("sheetHeartbeatBtn");
+
+      let activeSobreEl = null;
+      let isSobreBusy = false;
+
+      function buildEnvelopes() {
+        envelopesGrid.innerHTML = "";
+        CONFIG.letters.forEach((letter, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "sobre-slot reveal";
+          slot.innerHTML = `
+          <div class="sobre-wrapper" data-letter-idx="${idx}" role="button" tabindex="0" aria-label="Open ${letter.label}">
+            <div class="sobre-back"></div>
+
+            <div class="sobre-letter-preview">
+              <span class="letter-preview-heart">♡</span>
+              <span class="letter-preview-line"></span>
+              <span class="letter-preview-line"></span>
+              <span class="letter-preview-line short"></span>
+            </div>
+
+            <div class="sobre-pocket">
+              <div class="pocket-left"></div>
+              <div class="pocket-right"></div>
+              <div class="pocket-bottom"></div>
+              <span class="pocket-label">${letter.label}</span>
+            </div>
+
+            <div class="sobre-flap-wrap">
+              <div class="sobre-flap-front"></div>
+              <div class="sobre-flap-back"></div>
+            </div>
+
+            <div class="sobre-wax-seal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)">
+                <path d="M12 20.5C12 20.5 3.5 15.1 3.5 9.2C3.5 6.3 5.7 4 8.5 4C10.1 4 11.4 4.9 12 6.1C12.6 4.9 13.9 4 15.5 4C18.3 4 20.5 6.3 20.5 9.2C20.5 15.1 12 20.5 12 20.5Z" />
+              </svg>
+            </div>
+          </div>
+        `;
+          const wrapper = slot.querySelector(".sobre-wrapper");
+          wrapper.addEventListener("click", () =>
+            openSobreSequence(wrapper, idx),
+          );
+          wrapper.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openSobreSequence(wrapper, idx);
+            }
+          });
+          envelopesGrid.appendChild(slot);
+        });
+      }
+      buildEnvelopes();
+
+      function populateLetterSheet(idx) {
+        const letter = CONFIG.letters[idx];
+        document.getElementById("sheetDate").textContent = letter.date;
+        document.getElementById("sheetTitle").textContent = letter.label;
+        document.getElementById("sheetSalutation").textContent =
+          letter.salutation;
+        document.getElementById("sheetSignature").textContent =
+          letter.signature;
+
+        const bodyWrap = document.getElementById("sheetBody");
+        bodyWrap.innerHTML = "";
+        letter.body.forEach((pText) => {
+          const p = document.createElement("p");
+          p.textContent = pText;
+          bodyWrap.appendChild(p);
+        });
+        if (letter.emphasis) {
+          const p = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = letter.emphasis;
+          p.appendChild(strong);
+          bodyWrap.appendChild(p);
+        }
+      }
+
+      function openSobreSequence(sobreEl, idx) {
+        if (isSobreBusy || activeSobreEl) return;
+        isSobreBusy = true;
+        activeSobreEl = sobreEl;
+
+        populateLetterSheet(idx);
+        sobreEl.classList.add("is-open", "seal-off", "flap-open");
+        playHarpNotes([523.25, 659.25], 0.08, 0.036);
+
+        // Halfway through flap rotation: send flap behind the letter
+        afterMotion(220, () => {
+          sobreEl.classList.add("flap-behind");
+        });
+
+        // Step 2 (~450ms): Lift letter UP out of envelope pocket
+        afterMotion(450, () => {
+          sobreEl.classList.add("is-lifted");
+          playHarpNotes([659.25, 783.99], 0.07, 0.032);
+        });
+
+        // Step 3 (~950ms): FLIP expand & glide straight from lifted position to center viewport
+        afterMotion(950, () => {
+          const previewEl = sobreEl.querySelector(".sobre-letter-preview");
+          const startRect = previewEl.getBoundingClientRect();
+
+          // Position floating sheet directly over the lifted preview
+          floatingSheet.style.transition = "none";
+          floatingSheet.style.top = `${startRect.top}px`;
+          floatingSheet.style.left = `${startRect.left}px`;
+          floatingSheet.style.width = `${startRect.width}px`;
+          floatingSheet.style.height = `${startRect.height}px`;
+          floatingSheet.style.borderRadius = "10px";
+          floatingSheet.style.transform =
+            "perspective(1200px) rotateX(-8deg) scale(0.94)";
+          floatingSheet.classList.add("active");
+          floatingSheet.setAttribute("aria-hidden", "false");
+
+          sobreEl.classList.add("is-flying");
+          void floatingSheet.offsetWidth;
+
+          // Calculate target centered modal box
+          const targetW = Math.min(580, window.innerWidth - 36);
+          const targetH = Math.min(640, window.innerHeight - 64);
+          const targetLeft = (window.innerWidth - targetW) / 2;
+          const targetTop = (window.innerHeight - targetH) / 2;
+
+          document.body.classList.add("letter-open");
+          letterBackdrop.classList.add("visible");
+
+          floatingSheet.style.transition =
+            "top 0.68s cubic-bezier(0.22, 1, 0.36, 1), left 0.68s cubic-bezier(0.22, 1, 0.36, 1), width 0.68s cubic-bezier(0.22, 1, 0.36, 1), height 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.68s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1)";
+          floatingSheet.style.top = `${targetTop}px`;
+          floatingSheet.style.left = `${targetLeft}px`;
+          floatingSheet.style.width = `${targetW}px`;
+          floatingSheet.style.height = `${targetH}px`;
+          floatingSheet.style.borderRadius = "26px";
+          floatingSheet.style.transform =
+            "perspective(1200px) rotateX(0) scale(1)";
+
+          afterMotion(480, () => {
+            floatingSheet.classList.add("content-visible");
+            isSobreBusy = false;
+          });
+        });
+      }
+
+      function closeSobreSequence() {
+        if (isSobreBusy || !activeSobreEl) return;
+        isSobreBusy = true;
+
+        const sobreEl = activeSobreEl;
+        const previewEl = sobreEl.querySelector(".sobre-letter-preview");
+        const targetRect = previewEl.getBoundingClientRect();
+
+        // Fade out content & backdrop, shrink & glide straight back to lifted envelope position
+        floatingSheet.classList.remove("content-visible");
+        letterBackdrop.classList.remove("visible");
+        playHarpNotes([659.25, 523.25], 0.07, 0.032);
+
+        floatingSheet.style.transition =
+          "top 0.62s cubic-bezier(0.22, 1, 0.36, 1), left 0.62s cubic-bezier(0.22, 1, 0.36, 1), width 0.62s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.62s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)";
+        floatingSheet.style.top = `${targetRect.top}px`;
+        floatingSheet.style.left = `${targetRect.left}px`;
+        floatingSheet.style.width = `${targetRect.width}px`;
+        floatingSheet.style.height = `${targetRect.height}px`;
+        floatingSheet.style.borderRadius = "10px";
+        floatingSheet.style.transform =
+          "perspective(1200px) rotateX(-8deg) scale(0.94)";
+
+        // Step 2 (~520ms): Swap visibility back to inner letter & tuck down into pocket
+        afterMotion(620, () => {
+          sobreEl.classList.remove("is-flying");
+          floatingSheet.classList.remove("active");
+          floatingSheet.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("letter-open");
+
+          requestAnimationFrame(() => {
+            sobreEl.classList.remove("is-lifted");
+          });
+        });
+
+        // Step 3 (~1000ms): Flap returns to front z-index, folds shut & reseals
+        afterMotion(1000, () => {
+          sobreEl.classList.remove("flap-behind", "flap-open");
+        });
+
+        afterMotion(1320, () => {
+          sobreEl.classList.remove("seal-off", "is-open");
+          activeSobreEl = null;
+          isSobreBusy = false;
+        });
+      }
+
+      foldBackBtn.addEventListener("click", closeSobreSequence);
+      letterBackdrop.addEventListener("click", closeSobreSequence);
+
+      sheetHeartbeatBtn.addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top, 18);
+        playHarpNotes([523.25, 659.25, 783.99, 1046.5], 0.06, 0.045);
+      });
+
+      /* ========================================================================
+       8. SCULPTED HEART MEDALLION ("LITTLE THINGS I ADORE")
+       ======================================================================== */
+      const heartMedallionBtn = document.getElementById("heartMedallionBtn");
+      const medallionWrap = document.getElementById("medallionWrap");
+      const reasonTextEl = document.getElementById("reasonText");
+      const reasonCounterEl = document.getElementById("reasonCounter");
+
+      const reasonScale = [
+        523.25, 587.33, 659.25, 739.99, 783.99, 880, 987.77, 1046.5,
+      ];
+      let currentReason = 0;
+
+      function renderReason(index) {
+        reasonTextEl.textContent = `“${CONFIG.reasons[index]}”`;
+        reasonCounterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${String(CONFIG.reasons.length).padStart(2, "0")}`;
+      }
+      renderReason(0);
+
+      heartMedallionBtn.addEventListener("click", () => {
+        currentReason = (currentReason + 1) % CONFIG.reasons.length;
+        reasonTextEl.classList.add("fading");
+        afterMotion(220, () => {
+          renderReason(currentReason);
+          reasonTextEl.classList.remove("fading");
+        });
+
+        const burst = document.createElement("span");
+        burst.className = "pulse-ring-burst";
+        medallionWrap.appendChild(burst);
+        afterMotion(860, () => burst.remove());
+
+        const rect = heartMedallionBtn.getBoundingClientRect();
+        spawnHeartBurst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          12,
+        );
+        playHarpNotes(
+          [reasonScale[currentReason % reasonScale.length]],
+          0,
+          0.042,
+        );
+      });
+
+      /* ========================================================================
+       9. TOMORROW DATE CARD SHUFFLE & REVEAL
+       ======================================================================== */
+      const datePickerDeck = document.getElementById("datePickerDeck");
+      const datePickerStatus = document.getElementById("datePickerStatus");
+      const dateShuffleBtn = document.getElementById("dateShuffleBtn");
+      const dateScreenshotPrompt = document.getElementById(
+        "dateScreenshotPrompt",
+      );
+      const dateChoiceCards = [];
+      let isDateShuffleActive = false;
+      let isDateShuffleComplete = false;
+      let isDateRevealActive = false;
+      let isDateRevealBusy = false;
+      let activeDateCard = null;
+
+      function buildDatePickerCards() {
+        CONFIG.dateIdeas.forEach((idea, index) => {
+          const card = document.createElement("button");
+          card.className = "date-choice-card";
+          card.type = "button";
+          card.disabled = true;
+          card.dataset.ideaIndex = String(index);
+          card.setAttribute("aria-pressed", "false");
+          card.setAttribute("aria-label", `Hidden date idea ${index + 1}`);
+          card.innerHTML = `
+          <span class="date-choice-card-inner">
+            <span class="date-card-face date-card-front">
+              <span class="date-card-number">${String(index + 1).padStart(2, "0")}</span>
+              <span class="date-card-heart" aria-hidden="true">♡</span>
+              <span class="date-card-prompt">A little surprise</span>
+              <span class="date-card-hint">Pick this card</span>
+            </span>
+            <span class="date-card-face date-card-back">
+              <span class="date-card-icon" aria-hidden="true">${idea.icon}</span>
+              <span class="date-card-hint">Tomorrow's date</span>
+              <span class="date-card-title">${idea.name}</span>
+              <span class="date-card-description">${idea.description}</span>
+            </span>
+          </span>
+        `;
+          card.addEventListener("click", () => revealDateChoice(card));
+          datePickerDeck.appendChild(card);
+          dateChoiceCards.push(card);
+        });
+      }
+
+      function shuffleDateCardsOnce() {
+        const startingRects = dateChoiceCards.map((card) =>
+          card.getBoundingClientRect(),
+        );
+        const order = dateChoiceCards.map((_, index) => index);
+        for (let i = order.length - 1; i > 0; i -= 1) {
+          const randomIndex = Math.floor(Math.random() * (i + 1));
+          [order[i], order[randomIndex]] = [order[randomIndex], order[i]];
+        }
+
+        dateChoiceCards.forEach((card, index) => {
+          card.style.order = String(order[index]);
+        });
+        void datePickerDeck.offsetWidth;
+
+        dateChoiceCards.forEach((card, index) => {
+          const nextRect = card.getBoundingClientRect();
+          const offsetX = startingRects[index].left - nextRect.left;
+          const offsetY = startingRects[index].top - nextRect.top;
+          card.style.transition = "none";
+          card.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${index % 2 ? 2 : -2}deg)`;
+        });
+        void datePickerDeck.offsetWidth;
+
+        requestAnimationFrame(() => {
+          dateChoiceCards.forEach((card) => {
+            card.style.transition =
+              "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
+            card.style.transform = "";
+          });
+        });
+        afterMotion(400, () => {
+          dateChoiceCards.forEach((card) => {
+            card.style.transition = "";
+          });
+        });
+      }
+
+      function revealDateChoice(card) {
+        if (isDateShuffleActive || !isDateShuffleComplete || card.disabled)
+          return;
+
+        const idea = CONFIG.dateIdeas[Number(card.dataset.ideaIndex)];
+        card.classList.add("is-flipped");
+        card.setAttribute("aria-pressed", "true");
+        card.setAttribute("aria-label", `Tomorrow's date: ${idea.name}`);
+        dateChoiceCards.forEach((choice) => {
+          choice.disabled = true;
+        });
+        dateShuffleBtn.disabled = true;
+        datePickerStatus.textContent = `Tomorrow, our date is ${idea.name}!`;
+        dateScreenshotPrompt.hidden = false;
+        playHarpNotes([659.25, 783.99, 1046.5], 0.08, 0.04);
+        openDateRevealSequence(card, idea);
+      }
+
+      function populateDateRevealSheet(idea) {
+        document.getElementById("sheetDate").textContent = "Tomorrow's date";
+        document.getElementById("sheetTitle").textContent = idea.name;
+        document.getElementById("sheetSalutation").textContent =
+          "A little date for us,";
+        document.getElementById("sheetSignature").textContent =
+          "Can't wait to see you ♡";
+
+        const bodyWrap = document.getElementById("sheetBody");
+        bodyWrap.innerHTML = "";
+        [
+          idea.description,
+          "Take a screenshot of this card and send it to me so I know what our date is ♡",
+        ].forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          bodyWrap.appendChild(p);
+        });
+      }
+
+      function openDateRevealSequence(card, idea) {
+        if (isDateRevealActive) return;
+        isDateRevealActive = true;
+        isDateRevealBusy = true;
+        activeDateCard = card;
+
+        afterMotion(780, () => {
+          if (!isDateRevealActive) return;
+
+          const startRect = card.getBoundingClientRect();
+          populateDateRevealSheet(idea);
+          sheetHeartbeatBtn.style.display = "none";
+          foldBackBtn.textContent = "Close date reveal";
+
+          floatingSheet.style.transition = "none";
+          floatingSheet.style.top = `${startRect.top}px`;
+          floatingSheet.style.left = `${startRect.left}px`;
+          floatingSheet.style.width = `${startRect.width}px`;
+          floatingSheet.style.height = `${startRect.height}px`;
+          floatingSheet.style.borderRadius = "22px";
+          floatingSheet.style.transform =
+            "perspective(1200px) rotateX(-8deg) scale(0.94)";
+          floatingSheet.classList.remove("content-visible");
+          floatingSheet.classList.add("active");
+          floatingSheet.setAttribute("aria-hidden", "false");
+          void floatingSheet.offsetWidth;
+
+          const targetW = Math.min(580, window.innerWidth - 36);
+          const targetH = Math.min(640, window.innerHeight - 64);
+          const targetLeft = (window.innerWidth - targetW) / 2;
+          const targetTop = (window.innerHeight - targetH) / 2;
+
+          document.body.classList.add("letter-open");
+          letterBackdrop.classList.add("visible");
+          floatingSheet.style.transition =
+            "top 0.68s cubic-bezier(0.22, 1, 0.36, 1), left 0.68s cubic-bezier(0.22, 1, 0.36, 1), width 0.68s cubic-bezier(0.22, 1, 0.36, 1), height 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.68s ease, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1)";
+          floatingSheet.style.top = `${targetTop}px`;
+          floatingSheet.style.left = `${targetLeft}px`;
+          floatingSheet.style.width = `${targetW}px`;
+          floatingSheet.style.height = `${targetH}px`;
+          floatingSheet.style.borderRadius = "26px";
+          floatingSheet.style.transform =
+            "perspective(1200px) rotateX(0) scale(1)";
+
+          afterMotion(680, () => {
+            floatingSheet.classList.add("content-visible");
+            isDateRevealBusy = false;
+            foldBackBtn.focus();
+          });
+        });
+      }
+
+      function closeDateRevealSequence() {
+        if (!isDateRevealActive || isDateRevealBusy || !activeDateCard) return;
+        isDateRevealBusy = true;
+
+        const targetRect = activeDateCard.getBoundingClientRect();
+        floatingSheet.classList.remove("content-visible");
+        letterBackdrop.classList.remove("visible");
+        floatingSheet.style.transition =
+          "top 0.62s cubic-bezier(0.22, 1, 0.36, 1), left 0.62s cubic-bezier(0.22, 1, 0.36, 1), width 0.62s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.62s ease, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1)";
+        floatingSheet.style.top = `${targetRect.top}px`;
+        floatingSheet.style.left = `${targetRect.left}px`;
+        floatingSheet.style.width = `${targetRect.width}px`;
+        floatingSheet.style.height = `${targetRect.height}px`;
+        floatingSheet.style.borderRadius = "22px";
+        floatingSheet.style.transform =
+          "perspective(1200px) rotateX(-8deg) scale(0.94)";
+
+        afterMotion(620, () => {
+          floatingSheet.classList.remove("active");
+          floatingSheet.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("letter-open");
+          sheetHeartbeatBtn.style.display = "";
+          foldBackBtn.textContent = "Fold back into envelope";
+          datePickerStatus.focus();
+          activeDateCard = null;
+          isDateRevealActive = false;
+          isDateRevealBusy = false;
+        });
+      }
+
+      foldBackBtn.addEventListener("click", closeDateRevealSequence);
+      letterBackdrop.addEventListener("click", closeDateRevealSequence);
+
+      dateShuffleBtn.addEventListener("click", () => {
+        if (isDateShuffleActive || dateShuffleBtn.disabled) return;
+        isDateShuffleActive = true;
+        isDateShuffleComplete = false;
+        dateScreenshotPrompt.hidden = true;
+        dateChoiceCards.forEach((card) => {
+          card.disabled = true;
+          card.classList.remove("is-flipped");
+          card.setAttribute("aria-pressed", "false");
+          card.setAttribute(
+            "aria-label",
+            `Hidden date idea ${Number(card.dataset.ideaIndex) + 1}`,
+          );
+          card.style.order = "";
+          card.style.transform = "";
+          card.style.transition = "";
+        });
+        dateShuffleBtn.disabled = true;
+        dateShuffleBtn.textContent = "Shuffling…";
+
+        if (motionPreference.matches) {
+          shuffleDateCardsOnce();
+          isDateShuffleActive = false;
+          isDateShuffleComplete = true;
+          dateChoiceCards.forEach((card) => {
+            card.disabled = false;
+          });
+          dateShuffleBtn.disabled = false;
+          dateShuffleBtn.textContent = "Shuffle again";
+          datePickerStatus.textContent = "The cards are ready—pick one, Mahal ♡";
+          return;
+        }
+
+        let secondsLeft = 4;
+        datePickerStatus.textContent = `Shuffling our date cards… ${secondsLeft}`;
+        shuffleDateCardsOnce();
+        const shuffleInterval = setInterval(shuffleDateCardsOnce, 420);
+        const countdownInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            datePickerStatus.textContent = `Shuffling our date cards… ${secondsLeft}`;
+          }
+        }, 1000);
+
+        window.setTimeout(() => {
+          clearInterval(shuffleInterval);
+          clearInterval(countdownInterval);
+          isDateShuffleActive = false;
+          isDateShuffleComplete = true;
+          dateChoiceCards.forEach((card) => {
+            card.disabled = false;
+          });
+          dateShuffleBtn.disabled = false;
+          dateShuffleBtn.textContent = "Shuffle again";
+          datePickerStatus.textContent = "All mixed up! Pick one card, Mahal ♡";
+        }, 4000);
+      });
+
+      buildDatePickerCards();
+
+      /* ========================================================================
+       10. KEYBOARD SUPPORT (PASSCODE + CARD DECK + LETTER)
+       ======================================================================== */
+      document.addEventListener("keydown", (e) => {
+        if (!isUnlocked) {
+          if (e.key >= "0" && e.key <= "9") addDigit(e.key);
+          else if (e.key === "Backspace") removeDigit();
+          else if (e.key === "Escape") clearDigits();
+          else if (
+            e.key === "Enter" &&
+            enteredCode.length === CONFIG.passcode.length
+          )
+            verifyPasscode();
+          return;
+        }
+
+        if (activeSobreEl) {
+          if (e.key === "Escape") closeSobreSequence();
+          return;
+        }
+
+        if (e.key === "ArrowRight") swipeTopCard(1);
+        else if (e.key === "ArrowLeft") bringPreviousCard();
+      });
+
+      /* ========================================================================
+       10. SCROLL REVEAL OBSERVER
+       ======================================================================== */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("in-view");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
+
+      /* ========================================================================
+       11. FLOATING MICRO-HEART PARTICLES CANVAS
+       ======================================================================== */
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+      let hearts = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      class MicroHeart {
+        constructor(x, y, isBurst = false) {
+          this.x = x ?? Math.random() * canvas.width;
+          this.y = y ?? canvas.height + 20;
+          this.isBurst = isBurst;
+          this.size = isBurst ? Math.random() * 6 + 6 : Math.random() * 6 + 4.5;
+          this.vx = isBurst
+            ? (Math.random() - 0.5) * 4.4
+            : (Math.random() - 0.5) * 0.25;
+          this.vy = isBurst
+            ? -(Math.random() * 3.8 + 1.4)
+            : -(Math.random() * 0.42 + 0.16);
+          this.opacity = isBurst ? 0.82 : Math.random() * 0.22 + 0.08;
+          this.fade = isBurst ? 0.014 : 0.0002;
+          this.isOutline = Math.random() < 0.5;
+          this.rotation = (Math.random() - 0.5) * 0.45;
+          const palette = ["#c89b9b", "#d4a3a3", "#e28a9e", "#ecc0c9"];
+          this.color = palette[Math.floor(Math.random() * palette.length)];
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.isBurst) this.vy += 0.045;
+          this.opacity -= this.fade;
+        }
+
+        draw() {
+          if (this.opacity <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.opacity);
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          const s = this.size / 16;
+          ctx.scale(s, s);
+          ctx.beginPath();
+          ctx.moveTo(0, 4);
+          ctx.bezierCurveTo(0, -3, -10, -3, -10, 4);
+          ctx.bezierCurveTo(-10, 11, 0, 16, 0, 20);
+          ctx.bezierCurveTo(0, 16, 10, 11, 10, 4);
+          ctx.bezierCurveTo(10, -3, 0, -3, 0, 4);
+          if (this.isOutline) {
+            ctx.strokeStyle = this.color;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = this.color;
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      for (let i = 0; i < 16; i++) {
+        hearts.push(
+          new MicroHeart(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height,
+            false,
+          ),
+        );
+      }
+
+      function spawnHeartBurst(x, y, count = 14) {
+        if (motionPreference.matches) return;
+        for (let i = 0; i < count; i++) {
+          hearts.push(new MicroHeart(x, y, true));
+        }
+      }
+
+      function renderCanvas() {
+        if (motionPreference.matches) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (
+          hearts.filter((h) => !h.isBurst).length < 16 &&
+          Math.random() < 0.03
+        ) {
+          hearts.push(new MicroHeart());
+        }
+        hearts.forEach((h) => {
+          h.update();
+          h.draw();
+        });
+        hearts = hearts.filter(
+          (h) => h.opacity > 0 && h.y > -40 && h.y < canvas.height + 60,
+        );
+        requestAnimationFrame(renderCanvas);
+      }
+
+      const handleMotionPreferenceChange = (event) => {
+        if (!event.matches) renderCanvas();
+      };
+      if (typeof motionPreference.addEventListener === "function") {
+        motionPreference.addEventListener(
+          "change",
+          handleMotionPreferenceChange,
+        );
+      } else {
+        motionPreference.addListener(handleMotionPreferenceChange);
+      }
+
+      window.onload = function () {
+        renderCanvas();
+      };
+    </script>
+  </body>
+</html>
